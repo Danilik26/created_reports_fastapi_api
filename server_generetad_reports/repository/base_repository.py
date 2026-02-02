@@ -47,24 +47,20 @@ class Repository(BaseRepository, Generic[ModelType]):
     async def get(self, id: Any) -> Optional[ModelType]:
         query = select(self.model).where(self.model.id == id)
         result = await self.session.execute(query)
-        await self.session.commit()
-        return result
+        return result.scalar_one_or_none()
     
-    async def create(self, value_to_create: dict[str : Any]):
+    async def create(self, value_to_create: dict[str, Any]):
         new_note = self.model(**value_to_create)
-        result = self.session.add(new_note)
-        await self.session.commit()
+        result = self.session.flush(new_note)
         await self.session.refresh(new_note)
         return result
     
     async def update(self, id: Any, value_to_update: dict[str : Any]) -> Optional[ModelType]:
         query = update(self.model).where(self.model.id == id).values(**value_to_update)
         result = await self.session.execute(query)
-        await self.session.commit()
-        return result
+        return result.scalar_one_or_none(self)
     
     async def delete(self, id: Any) -> Optional[ModelType]:
         query = delete(self.model).where(self.model.id == id)
         result = await self.session.execute(query)
-        await self.session.commit()
-        return result
+        return result.rowcount > 0
