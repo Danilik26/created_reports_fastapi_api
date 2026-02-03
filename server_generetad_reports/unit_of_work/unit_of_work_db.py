@@ -1,7 +1,7 @@
 from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from server_generetad_reports.core.db.session_generetad import get_session
+from server_generetad_reports.core import get_session
 
 from server_generetad_reports.repository.repository_for_report import ReportRepository
 from server_generetad_reports.repository.repository_for_user import UserReposiroty
