@@ -20,7 +20,11 @@ class EnvError(Exception):
 class Settings:
     def __init__(self):
         self._required_vars = [
-            "DB_URL_CONNECT",
+            "DB",
+            "DB_DRIVER",
+            "DB_USER",
+            "DB_USER_PASSWORD",
+            "DB_NAME",
             "JWT_SEKRET_KEY",
             "REDIS_HOST"
         ]
