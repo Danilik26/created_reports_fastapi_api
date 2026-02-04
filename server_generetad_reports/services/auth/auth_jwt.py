@@ -60,7 +60,7 @@ class AuthService:
             raise ValueError("Invalid token payload")
 
         stored_token_hash = self.redis.get(f"refresh:{payload.sub}")
-        if verify_token_hash(refresh_token, stored_token_hash):
+        if not verify_token_hash(refresh_token, stored_token_hash):
             raise ValueError("Token expired or blacklisted")
         
         return await self._create_tokens(payload.sub)
