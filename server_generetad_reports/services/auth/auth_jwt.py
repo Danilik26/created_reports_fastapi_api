@@ -33,7 +33,7 @@ class AuthService:
             user_dict["hashed_password"] = hashed_pwd
             del user_dict["password"]
 
-            new_user = self.uow.user_repository.create(user_dict)
+            new_user = await self.uow.user_repository.create(user_dict)
             return UserResponseSchema.model_validate(new_user)
         
     async def auth_user(self, username: str, password: str) -> AuthUserResponsSchems | None:
