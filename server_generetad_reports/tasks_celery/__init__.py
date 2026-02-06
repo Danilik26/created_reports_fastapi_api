@@ -1,0 +1,1 @@
+from server_generetad_reports.tasks_celery.reports import *
