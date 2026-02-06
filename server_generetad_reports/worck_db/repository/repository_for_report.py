@@ -11,7 +11,12 @@ class ReportRepository(Repository):
     def __init__(self, session: AsyncSession):
         super().__init__(model = ReportModel, session = session)
 
-    async def get_all_for_user_id(self, user_id: int | UUID) -> tuple[ReportModel]:
+    async def get_all_for_user_id(self, user_id: UUID) -> tuple[ReportModel]:
         query = select(self.model).where(self.model.user_id == user_id)
         result = await self.session.execute(query)
-        return result.all()
+        return result.scalars().all()
+    
+    async def get_report_by_id(self, user_id: UUID, report_id: UUID):
+        query = select(self.model).where(self.model.user_id == user_id).where(self.model.report_id == report_id)
+        result = await self.session.execute(query)
+        return result.scalar_one_or_none()
