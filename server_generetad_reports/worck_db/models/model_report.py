@@ -37,6 +37,6 @@ class ReportModel(Base):
                                                 onupdate = func.now()
                                                 )
 
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete = "CASCADE"), index = True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete = "CASCADE"), index = True)
 
     user: Mapped["UserMoedl"] = relationship(back_populates = "reports")

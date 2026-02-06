@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from server_generetad_reports.worck_db.models.base_class import Base
 
 
-class UserMoedl(Base):
+class UserModel(Base):
     __tablename__ = "users"
 
     id: Mapped[UUID] = mapped_column(primary_key = True, default = uuid4)

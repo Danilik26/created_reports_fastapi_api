@@ -51,14 +51,14 @@ class Repository(BaseRepository, Generic[ModelType]):
     
     async def create(self, value_to_create: dict[str, Any]):
         new_note = self.model(**value_to_create)
-        result = self.session.flush(new_note)
+        await self.session.flush()
         await self.session.refresh(new_note)
-        return result
+        return new_note
     
     async def update(self, id: Any, value_to_update: dict[str : Any]) -> Optional[ModelType]:
         query = update(self.model).where(self.model.id == id).values(**value_to_update)
         result = await self.session.execute(query)
-        return result.scalar_one_or_none(self)
+        return result.scalar_one_or_none()
     
     async def delete(self, id: Any) -> Optional[ModelType]:
         query = delete(self.model).where(self.model.id == id)

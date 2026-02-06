@@ -22,15 +22,6 @@ class DBUnitOfWorck(IUnitOfWorkBase):
 
         return await super().__aenter__()
     
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
-        try:
-            await super().__aexit__(exc_type, exc_val, exc_tb)
-        finally:
-            try:
-                await anext(self.session_gen)
-            except StopAsyncIteration:
-                pass
-    
     async def __register_repository(self):
         self.report_repository: ReportRepository = ReportRepository(self.session)
         self.user_repository: UserReposiroty = UserReposiroty(self.session)
