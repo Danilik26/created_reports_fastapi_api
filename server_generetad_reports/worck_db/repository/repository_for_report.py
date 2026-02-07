@@ -17,6 +17,6 @@ class ReportRepository(Repository):
         return result.scalars().all()
     
     async def get_report_by_id(self, user_id: UUID, report_id: UUID):
-        query = select(self.model).where(self.model.user_id == user_id).where(self.model.report_id == report_id)
+        query = select(self.model).where(self.model.user_id == user_id).where(self.model.id == report_id)
         result = await self.session.execute(query)
         return result.scalar_one_or_none()

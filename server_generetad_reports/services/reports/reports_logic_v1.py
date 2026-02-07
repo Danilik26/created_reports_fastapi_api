@@ -18,7 +18,7 @@ class ReportService:
             report_dict = report_data.model_dump()
             report_dict["user_id"] = user_id
             report: ReportModel = await self.uow.report_repository.create(report_dict)
-            genetare_report_task.delay(report.id, report_dict)
+            genetare_report_task.delay(report.id, str(user_id), report_dict)
             return report
         
     async def get_all_reports_user(self, user_id: UUID) -> list[ReportResponseSchema]:

@@ -26,7 +26,7 @@ async def register_user(
         user = await service.register_new_user(user_data)
         return await service.auth_user(user_data.username, user_data.password)
     except ValueError as e:
-        return HTTPException(status_code = 400, detail = str(e))
+        raise HTTPException(status_code = 400, detail = str(e))
 
 @router.post("/login", response_model = AuthUserResponsSchems)
 async def login(
@@ -35,7 +35,7 @@ async def login(
 ):
     result = await service.auth_user(data.username, data.password)
     if not result:
-        return HTTPException(status_code = 401, detail = "invalid userbaner or password")
+        raise HTTPException(status_code = 401, detail = "invalid userbaner or password")
     return result
 
 @router.post("/refrash", response_model = JWTTokenDataSchema)
@@ -46,7 +46,7 @@ async def refresh(
     try:
         return await service.refresh_tokens(refresh_token)
     except ValueError as e:
-        return HTTPException(status_code = 401, detail = str(e))
+        raise HTTPException(status_code = 401, detail = str(e))
     
 @router.post("/logout")
 async def logout(
@@ -55,5 +55,5 @@ async def logout(
 ):
     result = await service.logout()
     if not result:
-        return HTTPException(status_code = 401, detail = "token is not defended")
+        raise HTTPException(status_code = 401, detail = "token is not defended")
     return result

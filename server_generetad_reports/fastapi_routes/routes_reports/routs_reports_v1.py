@@ -4,7 +4,7 @@ from uuid import UUID
 from server_generetad_reports.pydantic_shemas.shemas_for_reports import ReportCreateSchema, ReportResponseSchema
 from server_generetad_reports.worck_db.models.model_user import UserModel
 from server_generetad_reports.core import get_current_user
-from server_generetad_reports.services.service_report import ReportService
+from server_generetad_reports.services.reports import ReportService
 
 router = APIRouter(prefix = "/api/v1/reports", tags = ["Reports"])
 
@@ -32,4 +32,4 @@ async def get_list_user_reports(
     user_id: UserModel = Depends(get_current_user),
     service: ReportService = Depends()
 ):
-    return await service.get_reports_by_user(user_id = user_id)
+    return await service.get_all_reports_user(user_id = user_id)

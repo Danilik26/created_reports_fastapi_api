@@ -11,9 +11,10 @@ from server_generetad_reports.worck_db.unit_of_work.unit_of_work_db_base import 
 
 class DBUnitOfWorck(IUnitOfWorkBase):
 
-    def __init__(self, session_gen: AsyncGenerator = get_session()):
-        self.session_gen = session_gen
+    def __init__(self, session_gen = get_session):
+        self.session_factory = session_gen
         self.session: AsyncSession | None = None
+        self.session_gen = None
 
     async def __aenter__(self):
         if not self.session:
@@ -22,11 +23,19 @@ class DBUnitOfWorck(IUnitOfWorkBase):
 
         return await super().__aenter__()
     
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        await super().__aexit__(exc_type, exc_val, exc_tb)
+        if self.session:
+            await self.session.aclose()
+        if hasattr(self, "session_gen"):
+            await self.session_factory.aclose()
+    
     async def __register_repository(self):
         self.report_repository: ReportRepository = ReportRepository(self.session)
         self.user_repository: UserReposiroty = UserReposiroty(self.session)
     
     async def __create_session(self):
+        self.session_gen = self.session_factory()
         self.session = await anext(self.session_gen)
 
     async def commit(self):

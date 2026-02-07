@@ -51,6 +51,7 @@ class Repository(BaseRepository, Generic[ModelType]):
     
     async def create(self, value_to_create: dict[str, Any]):
         new_note = self.model(**value_to_create)
+        self.session.add(new_note)
         await self.session.flush()
         await self.session.refresh(new_note)
         return new_note
