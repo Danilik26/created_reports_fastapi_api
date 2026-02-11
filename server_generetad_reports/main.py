@@ -3,12 +3,14 @@ import json
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from server_generetad_reports.core.redis_client import redis_client
 from server_generetad_reports.core.websoket_manager import manager 
 from server_generetad_reports.core.config_data import settings
+from server_generetad_reports.core.exceptions import BaseAppException
 
 
 from server_generetad_reports.fastapi_routes.routes_auth.routs_auth_v1 import router as rout_auth
@@ -76,6 +78,17 @@ app.add_middleware(
 app.include_router(rout_auth)
 app.include_router(rout_report)
 app.include_router(rout_ws)
+
+@app.exception_handler(BaseAppException)
+async def app_exception_handler(request: Request, exc: BaseAppException):
+    return JSONResponse(
+        status_code = exc.status_code,
+        content = {
+            "error": exc.__class__.__name__,
+            "message": exc.message,
+            "details": exc.details
+        }
+    )
 
 @app.get("/health")
 async def health_check():

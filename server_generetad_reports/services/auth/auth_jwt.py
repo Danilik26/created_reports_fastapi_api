@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from server_generetad_reports.core.security import hash_password, verify_password
 from server_generetad_reports.core.security import generate_token, decode_token, get_token_hash, verify_token_hash
 from server_generetad_reports.core.config_data import settings
+from server_generetad_reports.core.exceptions import UserAlreadyExistsException
 
 from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_jwt import JWTTokenDataSchema, JWTTokenPayloadSchema
 from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_user import  UserResponseSchema, UserCreateSchema, AuthUserResponsSchems
@@ -26,7 +27,7 @@ class AuthService:
         async with self.uow:
             user_by_name = await self.uow.user_repository.get_user_by_username(user_data.username)
             if user_by_name:
-                raise ValueError("User with this name bee created")
+                raise UserAlreadyExistsException(user_data.username)
             
             hashed_pwd = hash_password(user_data.password)
 

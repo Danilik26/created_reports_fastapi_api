@@ -1,6 +1,9 @@
 import redis.asyncio as redis
+
 from typing import Optional, AsyncGenerator
+
 from server_generetad_reports.core.config_data import settings
+from server_generetad_reports.core.exceptions import ServiceUnavailableException
 
 
 class RedisManager:
@@ -23,7 +26,7 @@ class RedisManager:
 
     async def get_client(self) -> redis.Redis:
         if self._redis is None:
-            raise RuntimeError("RedisManager is not connected. Call connect() first.")
+            raise ServiceUnavailableException("Redis")
         return self._redis
     
 redis_client = RedisManager()

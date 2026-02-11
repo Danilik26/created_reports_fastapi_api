@@ -5,6 +5,7 @@ from typing import Any
 from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_user import UserCreateSchema, UserLoginSchema, AuthUserResponsSchems, JWTTokenDataSchema
 from server_generetad_reports.services.auth.auth_jwt import AuthService
 from server_generetad_reports.worck_db.unit_of_work.unit_of_work_db import DBUnitOfWorck
+
 from server_generetad_reports.core.redis_client import get_redis
 
 
@@ -23,11 +24,8 @@ async def register_user(
     user_data: UserCreateSchema,
     service: AuthService = Depends(get_auth_services)
 ):
-    try:
-        user = await service.register_new_user(user_data)
-        return await service.auth_user(user_data.username, user_data.password)
-    except ValueError as e:
-        raise HTTPException(status_code = 400, detail = str(e))
+    user = await service.register_new_user(user_data)
+    return await service.auth_user(user_data.username, user_data.password)
 
 @router.post("/login", response_model = AuthUserResponsSchems)
 async def login(
@@ -44,10 +42,7 @@ async def refresh(
     refresh_token: str,
     service: AuthService = Depends(get_auth_services)
 ):
-    try:
-        return await service.refresh_tokens(refresh_token)
-    except ValueError as e:
-        raise HTTPException(status_code = 401, detail = str(e))
+    return await service.refresh_tokens(refresh_token)
     
 @router.post("/logout")
 async def logout(
