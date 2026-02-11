@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sess
 from httpx import AsyncClient
 from unittest.mock import AsyncMock
 
-from server_generetad_reports.main import app
+from main import app
 from server_generetad_reports.worck_db.models.base_class import Base
 from server_generetad_reports.core.db_settings import get_session
 
