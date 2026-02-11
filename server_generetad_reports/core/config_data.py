@@ -41,7 +41,7 @@ class Settings:
         self.DB_NAME = os.getenv("DB_NAME")
         
         # params to jwt
-        self.JWT_SEKRET_KEY: str = os.getenv("SEKRET_KEY_FOR_GENERETAD_JWT")
+        self.JWT_SEKRET_KEY: str = os.getenv("JWT_SEKRET_KEY")
         self.JWT_ALGORITM: str = os.getenv("JWT_ALGHORITM", "HS256")
         self.JWT_ACCESS_TOKEN_EXP_MINUTE: int = int(os.getenv("ACCESS_TOKEN_EXP_MINUTE", 15))
         self.JWT_REFRESH_TOKEN_EXP_DAY: int = int(os.getenv("REFRESH_TOKEN_EXP_DAY", 7))

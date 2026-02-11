@@ -6,7 +6,7 @@ from datetime import datetime
 from server_generetad_reports.worck_db.models.model_report import EnumsStatus
 
 class ReportCreateSchema(BaseModel):
-    filtres: Optional[dict[str, Any]] = None
+    params: Optional[dict[str, Any]] = None
 
 
 class ReportResponseSchema(BaseModel):

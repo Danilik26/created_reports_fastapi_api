@@ -1,6 +1,6 @@
 from celery import Celery
 
-from server_generetad_reports.core import settings
+from server_generetad_reports.core.config_data import settings
 
 
 

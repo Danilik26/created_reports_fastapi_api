@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import create_async_engine
-from server_generetad_reports.core import settings
+from server_generetad_reports.core.config_data import settings
 from typing import AsyncGenerator
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker

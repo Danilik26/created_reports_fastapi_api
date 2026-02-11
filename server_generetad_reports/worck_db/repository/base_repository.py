@@ -57,7 +57,7 @@ class Repository(BaseRepository, Generic[ModelType]):
         return new_note
     
     async def update(self, id: Any, value_to_update: dict[str : Any]) -> Optional[ModelType]:
-        query = update(self.model).where(self.model.id == id).values(**value_to_update)
+        query = update(self.model).where(self.model.id == id).values(**value_to_update).returning(self.model)
         result = await self.session.execute(query)
         return result.scalar_one_or_none()
     

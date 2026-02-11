@@ -1,19 +1,20 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from redis.asyncio import Redis
+from typing import Any
 
-from server_generetad_reports.pydantic_shemas.shemas_for_auth import UserCreateSchema, UserLoginSchema, AuthUserResponsSchems, JWTTokenDataSchema
-from server_generetad_reports.services.auth import AuthService
-from server_generetad_reports.worck_db import DBUnitOfWorck
-from server_generetad_reports.core import get_redis
+from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_user import UserCreateSchema, UserLoginSchema, AuthUserResponsSchems, JWTTokenDataSchema
+from server_generetad_reports.services.auth.auth_jwt import AuthService
+from server_generetad_reports.worck_db.unit_of_work.unit_of_work_db import DBUnitOfWorck
+from server_generetad_reports.core.redis_client import get_redis
 
 
 
-router = APIRouter("/api/v1/auth", tags = ["Auth"])
+router = APIRouter(prefix = "/api/v1/auth", tags = ["Auth"])
 
 
 async def get_auth_services(
     redis: Redis = Depends(get_redis)
-) -> AuthService:
+) -> Any:
     return AuthService(uow = DBUnitOfWorck(), redis = redis)
 
 

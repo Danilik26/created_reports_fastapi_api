@@ -23,7 +23,7 @@ class ReportModel(Base):
     
     status: Mapped[EnumsStatus] = mapped_column(
         String(15), 
-        default = EnumsStatus.status_padding,
+        default = EnumsStatus.status_padding.value,
         server_default = EnumsStatus.status_padding.value
         )
     
@@ -39,4 +39,4 @@ class ReportModel(Base):
 
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete = "CASCADE"), index = True)
 
-    user: Mapped["UserMoedl"] = relationship(back_populates = "reports")
+    user: Mapped["UserModel"] = relationship(back_populates = "reports")

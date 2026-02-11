@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime
 
@@ -16,7 +17,7 @@ class UserLoginSchema(UserBaseSchema):
 
 
 class UserResponseSchema(UserBaseSchema):
-    id: int
+    id: UUID
     is_active: bool
     creted_at: datetime
 

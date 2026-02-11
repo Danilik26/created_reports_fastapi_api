@@ -3,13 +3,14 @@ from jose import jwt
 from redis.asyncio import Redis
 from pydantic import ValidationError
 
-from server_generetad_reports.core import hash_password, verify_password, settings
-from server_generetad_reports.core import generate_token, decode_token, get_token_hash, verify_token_hash
+from server_generetad_reports.core.security import hash_password, verify_password
+from server_generetad_reports.core.security import generate_token, decode_token, get_token_hash, verify_token_hash
+from server_generetad_reports.core.config_data import settings
 
-from server_generetad_reports.pydantic_shemas.shemas_for_auth import JWTTokenDataSchema, UserCreateSchema, AuthUserResponsSchems
-from server_generetad_reports.pydantic_shemas.shemas_for_auth import  UserResponseSchema, JWTTokenPayloadSchema
+from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_jwt import JWTTokenDataSchema, JWTTokenPayloadSchema
+from server_generetad_reports.pydantic_shemas.shemas_for_auth.schemas_user import  UserResponseSchema, UserCreateSchema, AuthUserResponsSchems
 
-from server_generetad_reports.worck_db import IUnitOfWorkBase
+from server_generetad_reports.worck_db.unit_of_work.unit_of_work_db import IUnitOfWorkBase
 
 
 
@@ -46,7 +47,7 @@ class AuthService:
 
             return AuthUserResponsSchems(
                 user = UserResponseSchema.model_validate(user),
-                tokens = tokens
+                jwt_tokens = tokens
             )
         
     async def refresh_tokens(self, refresh_token: str) -> JWTTokenDataSchema:

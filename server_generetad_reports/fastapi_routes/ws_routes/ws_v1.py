@@ -1,8 +1,8 @@
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends
-from server_generetad_reports.core import manager
+from server_generetad_reports.core.websoket_manager import manager
 
 from server_generetad_reports.worck_db.models.model_user import UserModel
-from server_generetad_reports.core import get_current_user_ws
+from server_generetad_reports.core.security import get_current_user_ws
 
 
 router = APIRouter(prefix = "/ws/v1", tags = ["WS_MESSAGES"])

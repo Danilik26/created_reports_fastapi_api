@@ -1,7 +1,7 @@
 from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from server_generetad_reports.core import get_session
+from server_generetad_reports.core.db_settings import get_session
 
 from server_generetad_reports.worck_db.repository.repository_for_report import ReportRepository
 from server_generetad_reports.worck_db.repository.repository_for_user import UserReposiroty
@@ -23,12 +23,12 @@ class DBUnitOfWorck(IUnitOfWorkBase):
 
         return await super().__aenter__()
     
-    async def __aexit__(self, exc_type, exc_val, exc_tb):
-        await super().__aexit__(exc_type, exc_val, exc_tb)
-        if self.session:
-            await self.session.aclose()
-        if hasattr(self, "session_gen"):
-            await self.session_factory.aclose()
+    # async def __aexit__(self, exc_type, exc_val, exc_tb):
+    #     await super().__aexit__(exc_type, exc_val, exc_tb)
+    #     if self.session:
+    #         await self.session.aclose()
+    #     if hasattr(self, "session_gen"):
+    #         await self.session_factory.aclose()
     
     async def __register_repository(self):
         self.report_repository: ReportRepository = ReportRepository(self.session)

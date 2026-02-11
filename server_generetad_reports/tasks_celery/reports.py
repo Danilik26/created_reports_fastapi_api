@@ -3,16 +3,16 @@ import redis
 import json
 
 from uuid import UUID
-from server_generetad_reports.core import celery_app
-from server_generetad_reports.worck_db import DBUnitOfWorck
-from server_generetad_reports.services.reports import ReportService
+from server_generetad_reports.core.celery_app import celery_app
+from server_generetad_reports.core.config_data import settings
+from server_generetad_reports.worck_db.unit_of_work.unit_of_work_db import DBUnitOfWorck
+from server_generetad_reports.services.reports.reports_logic_v1 import ReportService
 from server_generetad_reports.utils.pdf_generator import PDFGenerator
-from server_generetad_reports.core import settings
 
 
 sync_redis = redis.from_url(settings.redis_url, decode_responses=True)
 
-@celery_app.task(name = "generate_report_task")
+@celery_app.task(name = "genetare_report_task")
 def genetare_report_task(report_id: UUID, user_id: str,  data: dict):
     print(f"Started generate report for id {report_id}")
     loop = asyncio.get_event_loop()
@@ -27,7 +27,7 @@ async def _run_async_report_logic(report_id: str, user_id: str, data: dict):
     report_id_uuid = UUID(report_id)
 
     try:
-        await asyncio.sleep(10)
+        # await asyncio.sleep(10)
         file_path = await service.run_generate_logic(report_id_uuid, data)
         notification_data = {
             "type": "REPORT_READY",

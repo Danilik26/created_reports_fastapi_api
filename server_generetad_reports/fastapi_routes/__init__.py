@@ -1,0 +1,3 @@
+from server_generetad_reports.fastapi_routes.routes_auth.routs_auth_v1 import router as rout_auth
+from server_generetad_reports.fastapi_routes.routes_reports.routs_reports_v1 import router as rout_report
+from server_generetad_reports.fastapi_routes.ws_routes.ws_v1 import router as rout_ws
